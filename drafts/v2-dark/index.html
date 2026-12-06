@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko" data-accent="cyan">
+<head><meta name="robots" content="noindex,nofollow" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drivo(임시) — 시안 2 원본 · 어두운 톤</title>
+  <meta name="description" content="법인차가 지금 어디서 무엇을 하는지 한 화면에서. 업무·개인 운행 구분, 비용 증빙, 세무 대응까지 준비하는 관리자용 차량 관제." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- 미리보기 전용 -->
+<div class="dock" role="group" aria-label="미리보기 도구">
+  <a class="dock__link" href="../v1/index.html">← 시안 1</a>
+  <a class="dock__link" href="../v2/index.html">밝은 시안 2</a>
+  <span class="dock__sep"></span>
+  <span class="dock__label">강조색</span>
+  <button data-set-accent="cyan" class="is-on"><i style="background:#3ddcff"></i>시안</button>
+  <button data-set-accent="amber"><i style="background:#ffb020"></i>앰버</button>
+</div>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="logo" href="#top" aria-label="Drivo 처음으로">
+      <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 20v-3.6l2.5-5.2A2.2 2.2 0 0 1 11.5 10h9a2.2 2.2 0 0 1 2 1.2L25 16.4V20a1 1 0 0 1-1 1h-1.3a2.4 2.4 0 0 1-4.7 0h-4a2.4 2.4 0 0 1-4.7 0H8a1 1 0 0 1-1-1Zm3.6-4.4h10.8l-1.7-3.5h-7.4l-1.7 3.5Z"/></svg></span>
+      <span class="logo__name">Drivo</span>
+    </a>
+    <nav class="menu" aria-label="주 메뉴">
+      <div class="menu__item" data-mega>
+        <button class="menu__btn" aria-expanded="false">관리 기능</button>
+        <div class="mega">
+          <a href="#bento"><span class="k">01</span><b>실시간 관제</b><small>지금 움직이는 차와 서 있는 차</small></a>
+          <a href="#bento"><span class="k">02</span><b>업무·개인 운행 구분</b><small>용도별 거리와 비율</small></a>
+          <a href="#bento"><span class="k">03</span><b>야간·주말 운행 알림</b><small>근무 시간 밖 운행 표시</small></a>
+          <a href="#bento"><span class="k">04</span><b>차량 가동률</b><small>놀고 있는 차 찾기</small></a>
+          <a href="#bento"><span class="k">05</span><b>km당 비용</b><small>차량별 유류·정비 비용</small></a>
+          <a href="#bento"><span class="k">06</span><b>부서·권한</b><small>팀장은 자기 팀만</small></a>
+        </div>
+      </div>
+      <a class="menu__btn" href="#problems">왜 필요한가</a>
+      <a class="menu__btn" href="#calc">절약 계산</a>
+      <a class="menu__btn" href="#faq">자주 묻는 질문</a>
+      <a class="menu__btn" href="#pricing">요금</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--ghost" href="#">관리자 로그인</a>
+      <a class="btn btn--glow" href="#cta">데모 신청</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== 첫 화면: 관리자 관점 문구 + 기울어진 관제 화면 ===== -->
+<section class="hero">
+  <a class="hero__chip" href="#problems"><span class="live"></span>관리자용 관제 콘솔 · 베타 준비 중 <span class="arr">→</span></a>
+  <h1 class="hero__title">우리 회사 차 12대,<br /><span class="grad">지금 다 보입니다.</span></h1>
+  <p class="hero__sub">어느 차가 어디서 무엇을 하는지, 업무 운행인지 개인 운행인지.<br />비용 증빙과 세무 대응까지 관리자 화면 하나로 준비합니다.</p>
+  <div class="hero__cta">
+    <a class="btn btn--light btn--lg" href="#cta">30분 데모 신청</a>
+    <a class="btn btn--ghost btn--lg" href="#calc">절약 시간 계산하기 <span class="kbd">↓</span></a>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="console" id="console">
+      <div class="console__bar">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="console__title">관제 · 실시간</span>
+        <span class="console__clock mono" id="clock">21:47:03</span>
+      </div>
+      <div class="console__body">
+        <aside class="c-list">
+          <div class="c-list__head mono">차량 12 · 운행 중 5</div>
+          <div class="c-item is-sel"><span class="st st--on"></span><div><b>12가 3456</b><small>김OO · 영업1팀</small></div><span class="mono spd">48<small>km/h</small></span></div>
+          <div class="c-item"><span class="st st--on"></span><div><b>34나 7788</b><small>박OO · 현장지원</small></div><span class="mono spd">62<small>km/h</small></span></div>
+          <div class="c-item"><span class="st st--on"></span><div><b>21바 9012</b><small>정OO · 영업2팀</small></div><span class="mono spd">31<small>km/h</small></span></div>
+          <div class="c-item"><span class="st st--idle"></span><div><b>56다 1020</b><small>주차 · 3일째 미운행</small></div><span class="mono spd">—</span></div>
+          <div class="c-item"><span class="st st--warn"></span><div><b>78라 4411</b><small>근무 시간 외 운행</small></div><span class="mono spd">!</span></div>
+          <div class="c-item"><span class="st st--off"></span><div><b>90마 3030</b><small>신호 없음 2시간</small></div><span class="mono spd">—</span></div>
+        </aside>
+        <div class="c-map">
+          <svg id="nightMap" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <pattern id="ngrid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" class="n-grid"/></pattern>
+            </defs>
+            <rect width="800" height="460" fill="url(#ngrid)"/>
+            <path class="n-river" d="M-10 380C120 340 240 400 380 360S620 260 810 300"/>
+            <g class="n-roads">
+              <path id="n1" d="M-10 120C150 140 260 200 400 220S650 200 810 160"/>
+              <path id="n2" d="M120 -10C160 120 220 260 300 340S420 470 460 470"/>
+              <path id="n3" d="M-10 300C120 280 260 250 380 180S600 40 810 20"/>
+              <path id="n4" d="M560 -10C560 120 600 240 680 320S780 440 810 470"/>
+              <path id="n5" d="M-10 430C200 420 400 300 520 260S700 230 810 250"/>
+              <path class="thin" d="M60 -10 90 470M240 -10 260 470M420 -10 440 470M620 -10 600 470M-10 60 810 80M-10 260 810 300"/>
+            </g>
+            <g id="nTrails" filter="url(#glow)"></g>
+            <g id="nCars"></g>
+          </svg>
+          <div class="c-pop" id="pop">
+            <b>12가 3456</b>
+            <div class="mono">본사 → 판교 고객사</div>
+            <div class="c-pop__row"><span>이번 달 업무</span><b class="mono">812km</b></div>
+            <div class="c-pop__row"><span>개인 운행</span><b class="mono">4%</b></div>
+          </div>
+        </div>
+        <aside class="c-feed">
+          <div class="c-list__head mono">관리자 알림</div>
+          <ul id="feed">
+            <li class="warn"><span class="mono">21:46</span>78라 4411 근무 시간 외 운행 시작</li>
+            <li><span class="mono">21:41</span>56다 1020 3일째 미운행</li>
+            <li><span class="mono">21:30</span>34나 7788 엔진오일 교체 시기</li>
+            <li><span class="mono">21:12</span>11월 운행기록부 97% 확인 완료</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 고객 로고 자리 ===== -->
+<section class="logos">
+  <p>도입 고객 로고 자리 (실제 고객이 생기면 넣습니다)</p>
+  <div class="logos__row"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</section>
+
+<!-- ===== 왜 필요한가: 관리자가 겪는 문제 → 해결 (가로로 넘어감) ===== -->
+<section class="flow" id="problems">
+  <div class="flow__sticky">
+    <div class="flow__head">
+      <div>
+        <p class="eyebrow mono">왜 필요한가</p>
+        <h2>법인차 관리자가 겪는<br /><span class="dim">네 가지 문제.</span></h2>
+      </div>
+      <div class="flow__count mono"><b id="flowNum">01</b> / 04</div>
+    </div>
+    <div class="flow__track" id="flowTrack">
+      <article class="fcard">
+        <span class="fcard__n mono">문제 01</span>
+        <h3 class="fcard__q">"운행일지는 월말에<br />기억으로 몰아서 씁니다."</h3>
+        <div class="fcard__vis vis-memo"><div class="memo"><s>11/03 판교 18km?</s><s>11/04 수원… 40km쯤</s><s>11/05 ???</s></div><span class="fix mono">→ 자동 기록으로 대체</span></div>
+        <p>기억으로 쓴 일지는 근거가 약합니다. 운행이 끝나면 시각·거리·경로가 그대로 남습니다.</p>
+      </article>
+      <article class="fcard">
+        <span class="fcard__n mono">문제 02</span>
+        <h3 class="fcard__q">"업무 운행과 개인 운행이<br />섞여 있습니다."</h3>
+        <div class="fcard__vis vis-split"><div class="split"><i style="--w:68%">업무</i><i style="--w:20%" class="c">출퇴근</i><i style="--w:12%" class="p">개인</i></div><span class="fix mono">→ 운행마다 용도 표시</span></div>
+        <p>운전자가 주차 후 용도를 고르고, 관리자는 차량·직원별 비율을 봅니다. 근무 시간 밖 운행은 따로 표시합니다.</p>
+      </article>
+      <article class="fcard">
+        <span class="fcard__n mono">문제 03</span>
+        <h3 class="fcard__q">"유류비 정산이<br />감으로 이루어집니다."</h3>
+        <div class="fcard__vis vis-fuel"><div class="fuel"><span class="mono">신고 <b>620km</b></span><span class="mono">기록 <b class="a">548km</b></span></div><span class="fix mono">→ 실제 업무 거리로 정산</span></div>
+        <p>기록된 업무 거리와 영수증을 맞춰 직원별 정산표를 만듭니다. 차이가 크면 먼저 알려 드립니다.</p>
+      </article>
+      <article class="fcard">
+        <span class="fcard__n mono">문제 04</span>
+        <h3 class="fcard__q">"비용 증빙을 요구받으면<br />꺼낼 근거가 없습니다."</h3>
+        <div class="fcard__vis vis-doc"><div class="doc"><i></i><i></i><i></i><i></i><i></i></div><span class="fix mono">→ 운행마다 근거 보관</span></div>
+        <p>운행마다 근거(감지 시각, 위치 기록, 계기판 사진)를 남기고, 국세청 운행기록부 서식으로 내려받습니다.</p>
+      </article>
+    </div>
+    <div class="flow__bar"><i id="flowBar"></i></div>
+  </div>
+</section>
+
+<!-- ===== 관리 기능: 벤토 격자 ===== -->
+<section class="bento-sec" id="bento">
+  <div class="head">
+    <p class="eyebrow mono">관리 기능</p>
+    <h2>관리자가 보고 싶은 숫자,<br /><span class="dim">먼저 꺼내 둡니다.</span></h2>
+  </div>
+  <div class="bento" id="bentoGrid">
+    <article class="tile tile--big">
+      <div class="tile__text"><span class="mono k">01</span><h3>실시간 관제</h3><p>운행 중·주차·신호 없음을 한눈에. 차량을 누르면 오늘 경로와 이번 달 업무 거리가 나옵니다.</p></div>
+      <div class="radar"><div class="radar__sweep"></div><i style="--x:30%;--y:40%"></i><i style="--x:62%;--y:28%"></i><i style="--x:70%;--y:66%" class="w"></i><i style="--x:42%;--y:72%"></i><i style="--x:20%;--y:62%" class="o"></i></div>
+    </article>
+    <article class="tile">
+      <div class="tile__text"><span class="mono k">02</span><h3>업무·개인 운행 구분</h3><p>이번 달 전체 운행의 용도 비율.</p></div>
+      <div class="usage">
+        <div class="usage__bar"><i style="--w:72%"></i><i style="--w:18%" class="c"></i><i style="--w:10%" class="p"></i></div>
+        <div class="usage__legend mono"><span><i></i>업무 72%</span><span><i class="c"></i>출퇴근 18%</span><span><i class="p"></i>개인 10%</span></div>
+      </div>
+    </article>
+    <article class="tile">
+      <div class="tile__text"><span class="mono k">03</span><h3>야간·주말 운행 알림</h3><p>근무 시간 밖 운행을 따로 모읍니다.</p></div>
+      <ul class="alerts mono">
+        <li><span class="w">토 14:20</span>78라 4411 · 32km</li>
+        <li><span class="w">금 23:05</span>21바 9012 · 11km</li>
+        <li><span>수 06:40</span>34나 7788 · 현장 출근</li>
+      </ul>
+    </article>
+    <article class="tile">
+      <div class="tile__text"><span class="mono k">04</span><h3>차량 가동률</h3><p>며칠째 서 있는 차를 찾습니다.</p></div>
+      <div class="heat" id="heat"></div>
+    </article>
+    <article class="tile">
+      <div class="tile__text"><span class="mono k">05</span><h3>차량별 km당 비용</h3><p>유류·정비 비용을 주행 거리로 나눕니다.</p></div>
+      <div class="spark"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%" class="hi"></i><i style="--h:56%"></i><i style="--h:70%"></i><i style="--h:36%"></i></div>
+    </article>
+    <article class="tile">
+      <div class="tile__text"><span class="mono k">06</span><h3>부서·권한</h3><p>팀장은 자기 팀 차량만 봅니다.</p></div>
+      <div class="roles">
+        <span class="role"><i>관</i>관리자<small>전체</small></span>
+        <span class="role"><i>영</i>영업1팀장<small>4대</small></span>
+        <span class="role"><i>현</i>현장지원팀장<small>3대</small></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 절약 계산기 ===== -->
+<section class="calc" id="calc">
+  <div class="calc__text">
+    <p class="eyebrow mono">절약 계산</p>
+    <h2>운행일지 쓰는 시간,<br /><span class="grad">한 달에 얼마나 될까요?</span></h2>
+    <p>값을 움직여 우리 회사 기준으로 계산해 보세요. 기본값은 예시이며, 실제 시간은 회사마다 다릅니다.</p>
+  </div>
+  <div class="calc__box" id="calcBox">
+    <label class="slider">
+      <span>법인차 대수 <b class="mono" id="vCars">12</b>대</span>
+      <input type="range" id="iCars" min="1" max="100" value="12" />
+    </label>
+    <label class="slider">
+      <span>차량 1대의 한 달 일지 작성·확인 시간 <b class="mono" id="vMin">60</b>분</span>
+      <input type="range" id="iMin" min="10" max="240" step="10" value="60" />
+    </label>
+    <label class="slider">
+      <span>시간당 인건비 <b class="mono" id="vWage">25,000</b>원</span>
+      <input type="range" id="iWage" min="10000" max="80000" step="1000" value="25000" />
+    </label>
+    <div class="calc__out">
+      <div><small>한 달에 줄어드는 시간</small><b class="mono"><span id="oHours">12</span><em>시간</em></b></div>
+      <div><small>1년으로 보면</small><b class="mono"><span id="oYear">3,600,000</span><em>원</em></b></div>
+    </div>
+    <p class="calc__note">계산식: 대수 × 작성 시간 × 인건비. 정산·세무 대응에 드는 시간은 넣지 않았습니다.</p>
+  </div>
+</section>
+
+<!-- ===== 자주 묻는 질문 ===== -->
+<section class="faq" id="faq">
+  <div class="head head--c">
+    <p class="eyebrow mono">자주 묻는 질문</p>
+    <h2>도입 전에 많이 묻습니다.</h2>
+  </div>
+  <div class="faq__list">
+    <details open>
+      <summary>차에 단말기를 달아야 하나요?</summary>
+      <p>아닙니다. 운전자 휴대폰 앱으로 시작합니다. 차량 인식을 더 정확히 하기 위한 블루투스 비콘 같은 선택 장비는 나중에 검토하고 있습니다.</p>
+    </details>
+    <details>
+      <summary>직원 위치를 계속 보는 건가요?</summary>
+      <p>운행 중에만 위치를 모으도록 설계하고 있습니다. 주차한 뒤나 퇴근 후의 위치는 관리자 화면에 나오지 않습니다. 직원 동의 절차도 앱 첫 실행에서 거칩니다.</p>
+    </details>
+    <details>
+      <summary>휴대폰 배터리가 많이 닳지 않나요?</summary>
+      <p>운전 중이 아닐 때는 위치를 거의 쓰지 않습니다. 앱의 점검 화면에서 오늘 배터리 소모 추정치를 숫자로 보여 드립니다.</p>
+    </details>
+    <details>
+      <summary>국세청 운행기록부 서식과 같나요?</summary>
+      <p>업무용 승용차 운행기록부의 칸(주행 전·후 계기판 거리, 출퇴근용·일반 업무용 거리)에 맞춰 엑셀과 PDF로 내려받습니다. 제출 전에는 담당 세무사와 확인하시기를 권합니다.</p>
+    </details>
+    <details>
+      <summary>자동 기록이 운행을 놓치면요?</summary>
+      <p>이동 흔적, 앞뒤 운행의 출발·도착지, 계기판 km를 맞춰 보고 빠진 운행을 먼저 알려 드립니다. 운전자는 한 번 눌러 추가합니다.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 요금 ===== -->
+<section class="pricing" id="pricing">
+  <div class="head head--c">
+    <p class="eyebrow mono">요금</p>
+    <h2>차량 대수만큼만.</h2>
+    <p class="sub">요금은 준비 중입니다. 금액 자리는 미리보기용입니다.</p>
+  </div>
+  <div class="plans">
+    <div class="plan"><h3>운행일지</h3><p class="price mono">₩ — <small>/대·월</small></p><ul><li>자동 기록·빠진 운행 찾기</li><li>국세청 서식 내려받기</li><li>운전자 앱</li></ul><a class="btn btn--ghost" href="#cta">시작하기</a></div>
+    <div class="plan plan--hi"><span class="badge mono">추천</span><h3>운행일지 + 관제</h3><p class="price mono">₩ — <small>/대·월</small></p><ul><li>실시간 관제·경로</li><li>업무·개인 운행 구분</li><li>야간·주말 알림, 가동률</li></ul><a class="btn btn--light" href="#cta">데모 신청</a></div>
+    <div class="plan"><h3>기관·대규모</h3><p class="price">상담</p><ul><li>부서·권한 관리</li><li>공용차 예약·배차</li><li>전용 지원</li></ul><a class="btn btn--ghost" href="#cta">문의하기</a></div>
+  </div>
+</section>
+
+<!-- ===== 마지막 권유 ===== -->
+<section class="cta" id="cta">
+  <div class="cta__ring" aria-hidden="true"></div>
+  <h2>관리자 화면,<br /><span class="grad">30분이면 다 보여 드립니다.</span></h2>
+  <p class="cta__sub">화면 공유로 우리 회사 차량 대수에 맞춰 시연합니다.</p>
+  <form class="cta__form" id="ctaForm">
+    <input placeholder="회사 이메일 또는 연락처" aria-label="회사 이메일 또는 연락처" />
+    <button class="btn btn--light" type="submit">데모 신청</button>
+  </form>
+  <p class="cta__note" id="ctaNote">미리보기 페이지라 실제로 전송되지 않습니다.</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="logo"><span class="logo__mark sm" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 20v-3.6l2.5-5.2A2.2 2.2 0 0 1 11.5 10h9a2.2 2.2 0 0 1 2 1.2L25 16.4V20a1 1 0 0 1-1 1h-1.3a2.4 2.4 0 0 1-4.7 0h-4a2.4 2.4 0 0 1-4.7 0H8a1 1 0 0 1-1-1Zm3.6-4.4h10.8l-1.7-3.5h-7.4l-1.7 3.5Z"/></svg></span><span class="logo__name">Drivo</span></span>
+    <nav><a href="#bento">관리 기능</a><a href="#pricing">요금</a><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">위치정보 이용약관</a></nav>
+    <span class="mono dim">시안 2 · 미리보기</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
